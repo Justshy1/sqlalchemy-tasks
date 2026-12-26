@@ -17,6 +17,22 @@ class Book(Base):
 
 # BEGIN (write your solution here)
 # BEGIN (write your solution here)
-
+def add_books(engine) -> None:
+    Session = sessionmaker(bind=engine)
+    with Session() as session:
+        books = [
+            Book(
+                title="To Kill a Mockingbird",
+                author="Harper Lee",
+                published_year=1960,
+            ),
+            Book(
+                title="1984",
+                author="George Orwell",
+                published_year=1949,
+            ),
+        ]
+        session.add_all(books)
+        session.commit()
 # END
 
